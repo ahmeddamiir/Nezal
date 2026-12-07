@@ -8,9 +8,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 // object = نسخة واحدة بس (Singleton) في التطبيق كله
 object RetrofitClient {
 
-    // 10.0.2.2 = الجهاز من جوه الـ emulator
-    // لازم ينتهي بـ "/"
-    private const val BASE_URL = "http://10.0.2.2:3000/"
+    private const val BASE_URL = "http://localhost:3000/"
 
     // بيطبع كل request و response في Logcat
     private val logging = HttpLoggingInterceptor().apply {
