@@ -11,6 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.nezal.data.remote.RetrofitClient
+import com.example.nezal.data.repository.ExerciseRepository
+import com.example.nezal.ui.exercises.ExercisesScreen
+import com.example.nezal.ui.exercises.ExercisesViewModel
+import com.example.nezal.ui.exercises.ExercisesViewModelFactory
 import com.example.nezal.ui.theme.NezalTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,30 +24,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            NezalTheme {
+            NezalTheme {   // لو اسم الـ Theme عندك مختلف، استخدم اللي اتولّد في مشروعك
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    // بنبني السلسلة: Retrofit ← Repository ← ViewModel
+                    val viewModel: ExercisesViewModel = viewModel(
+                        factory = ExercisesViewModelFactory(
+                            ExerciseRepository(RetrofitClient.api)
+                        )
+                    )
+                    ExercisesScreen(
+                        viewModel = viewModel,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NezalTheme {
-        Greeting("Android")
     }
 }
