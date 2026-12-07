@@ -1,6 +1,7 @@
-# Project Idea: Nezal (نزال)
+# Nezal - نزال
 
 **Student:** Ahmed Abdelrahman Mohamed Hassan
+
 **Course:** Mobile Application Development (Kotlin / Android)
 
 ## 1. Summary
