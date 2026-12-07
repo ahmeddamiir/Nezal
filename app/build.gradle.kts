@@ -51,4 +51,13 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Retrofit: بيحوّل الـ endpoints بتاعتك لدوال Kotlin
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    // Gson converter: بيحوّل JSON اللي راجع من الـ API لـ data class
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    // Logging: بيطبع كل request و response في Logcat عشان نشوف اللي بيحصل
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    // ViewModel جوه Compose (viewModel()) و collectAsStateWithLifecycle()
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.0")
 }
